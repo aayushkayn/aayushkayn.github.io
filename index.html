@@ -5,54 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Opening YouTube...</title>
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #0b0b0b;
-      color: #fff;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-    .box {
-      width: 72px;
-      height: 50px;
-      background: #e52d27;
-      border-radius: 6px;
-      margin: 0 auto 20px;
-      position: relative;
-    }
-    .box::after {
-      content: "";
-      position: absolute;
-      left: 28px;
-      top: 14px;
-      border-style: solid;
-      border-width: 11px 0 11px 20px;
-      border-color: transparent transparent transparent #fff;
-    }
-    a { color: #e52d27; }
+    body { font-family: sans-serif; background: #0f0f0f; color: #fff; text-align: center; padding-top: 25vh; }
+    a { color: #ff2d2d; font-weight: bold; }
   </style>
 </head>
 <body>
-  <div>
-    <div class="box"></div>
-    <h2>OPENING YOUTUBE</h2>
-    <p>LAUNCHING APP INSTANTLY...</p>
-    <p>Not opening? <a id="fallback" href="https://youtube.com/@aayushkayn?si=WuN645T704Usbv8v">Tap here</a></p>
-
+  <h2>OPENING YOUTUBE</h2>
+  <p>Launching app...</p>
+  <p><a id="fallback" href="https://www.youtube.com/@Aayushkayn">Tap here if it does not open</a></p>
 
   <script>
-          const webUrl = "https://youtube.com/@aayushkayn?si=WuN645T704Usbv8v";
+    (function () {
+      const handle = "@Aayushkayn";
+      const webUrl = `https://www.youtube.com/${handle}`;
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
 
-    const fallback = document.getElementById("fallback");
-    fallback.href = webUrl;
+      const fallback = document.getElementById("fallback");
+      fallback.href = webUrl;
 
-    // Thoda sa delay taaki screen dikhe, phir redirect
-    setTimeout(() => {
-      window.location.replace(webUrl);
-    }, 600);
+      if (isAndroid) {
+        const intentUrl =
+          `intent://www.youtube.com/${handle}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(webUrl)};end`;
+        window.location.href = intentUrl;
+      } else if (isIOS) {
+        window.location.href = `youtube://www.youtube.com/${handle}`;
+        setTimeout(() => {
+          window.location.replace(webUrl);
+        }, 1200);
+      } else {
+        window.location.replace(webUrl);
+      }
+    })();
   </script>
 </body>
 </html>
